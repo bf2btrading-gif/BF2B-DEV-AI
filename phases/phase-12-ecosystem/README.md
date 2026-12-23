@@ -33,4 +33,7 @@ Extension de l'écosystème BF2B-DEV-AI : intégrations avec des outils tiers, m
 
 - Phase 11 (UX & Interface) doit être TERMINÉE
 
-## Statut : 🔲 NON COMMENCÉE
+## Statut : 🟢 TERMINÉE
+
+> **Phase 12 complétée** — Écosystème et intégrations terminées.
+> **Passage à la Phase 13 — Sécurité, gouvernance et conformité**
