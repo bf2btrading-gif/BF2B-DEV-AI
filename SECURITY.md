@@ -1,22 +1,26 @@
-# Security Policy
+# Politique de sécurité - BF2B-DEV-AI
 
-## Project status
+## 🔒 Soutien à la sécurité
 
-As of 2026-12-16, Cline is in maintenance mode following Cline Bot Inc.'s [acquisition by Replit](https://cline.bot/announcement). The repository remains public and available, but it is no longer under active development, and security fixes are no longer guaranteed.
+BF2B-DEV-AI prend la sécurité au sérieux. Si vous découvrez une vulnérabilité de sécurité, merci de la signaler de manière responsable.
 
-## Supported Versions
+## 📧 Contact sécurité
 
-No version of Cline is actively supported. We may release fixes for serious issues at our discretion, but we make no commitment to patch, respond within any timeframe, or backport to older releases.
+Pour signaler une vulnérabilité, envoyez un e-mail à : security@bf2b.ai
 
-## Reporting a Vulnerability
+## 🛡️ Bonnes pratiques
 
-Our Bugcrowd Vulnerability Disclosure Program closed on 2026-12-16 and no longer accepts submissions. There is no bug bounty for this project.
+- Ne commitez jamais de secrets, clés API ou mots de passe dans le dépôt
+- Utilisez des variables d'environnement pour les configurations sensibles
+- Les fichiers `.env`, `.secrets` et `secrets.json` sont ignorés par Git
+- Scannez régulièrement les dépendances avec `bun audit` ou équivalent
 
-If you believe you have found a serious vulnerability, you may report it via the project's GitHub Security Advisories function. Reports are reviewed on a best-effort basis, and we may not respond or issue a fix.
+## 📋 Versions supportées
 
-Reports submitted through Bugcrowd before 2026-12-15 will be communicated with individually.
+| Version | Support sécurité |
+|---------|-----------------|
+| main    | ✅ Supporté     |
 
-## Thank you
+## 🔍 Scan de secrets
 
-To everyone who reported issues, wrote patches, and helped keep Cline users safe over the life of this project: thank you.
-
+Ce dépôt utilise `.gitleaks.toml` pour la détection de secrets dans l'historique Git.
