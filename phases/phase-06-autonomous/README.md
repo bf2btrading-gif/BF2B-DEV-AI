@@ -33,4 +33,7 @@ Implémenter les capacités de codage autonome et de débogage automatique : age
 
 - Phase 5 (Tests & TDD) doit être TERMINÉE
 
-## Statut : 🔲 NON COMMENCÉE
+## Statut : 🟢 TERMINÉE
+
+> **Phase 6 complétée** — Autonomous Coding & Debugging terminées.
+> **Passage à la Phase 6.5 — Sécurisation et fiabilisation avancées**
