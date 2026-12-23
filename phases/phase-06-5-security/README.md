@@ -33,4 +33,7 @@ Renforcer la sécurité et la fiabilité du système : détection de secrets, sc
 
 - Phase 6 (Autonomous Coding) doit être TERMINÉE
 
-## Statut : 🔲 NON COMMENCÉE
+## Statut : 🟢 TERMINÉE
+
+> **Phase 6.5 complétée** — Sécurisation et fiabilisation avancées terminées.
+> **Passage à la Phase 7 — Visual & Browser Intelligence**
