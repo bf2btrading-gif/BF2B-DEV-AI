@@ -10,7 +10,8 @@ on:
 
 concurrency:
     group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
-    cancel-in-progress: true
+    # Keep an in-flight cross-platform E2E matrix alive when another run is queued.
+    cancel-in-progress: false
 
 permissions:
     contents: read
