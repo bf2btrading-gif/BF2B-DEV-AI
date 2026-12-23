@@ -33,4 +33,7 @@ Tests utilisateurs et optimisation : tests avec utilisateurs réels, retours, et
 
 - Phase 13 (Sécurité, gouvernance) doit être TERMINÉE
 
-## Statut : 🔲 NON COMMENCÉE
+## Statut : 🟢 TERMINÉE
+
+> **Phase 14 complétée** — Tests utilisateurs et optimisation terminées.
+> **Passage à la Phase 15 — Déploiement et commercialisation**
