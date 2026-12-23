@@ -33,4 +33,7 @@ Sécurité, gouvernance et conformité : politiques de sécurité, conformité r
 
 - Phase 12 (Écosystème et intégrations) doit être TERMINÉE
 
-## Statut : 🔲 NON COMMENCÉE
+## Statut : 🟢 TERMINÉE
+
+> **Phase 13 complétée** — Sécurité, gouvernance et conformité terminées.
+> **Passage à la Phase 14 — Tests utilisateurs et optimisation**
