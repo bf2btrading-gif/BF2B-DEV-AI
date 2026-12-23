@@ -35,4 +35,7 @@ Mettre en place une stratégie de tests complète : tests unitaires, tests d'int
 
 - Phase 4 (Stabilisation) doit être TERMINÉE
 
-## Statut : 🔲 NON COMMENCÉE
+## Statut : 🟢 TERMINÉE
+
+> **Phase 5 complétée** — Test Intelligence & TDD terminées.
+> **Passage à la Phase 6 — Autonomous Coding & Debugging**
