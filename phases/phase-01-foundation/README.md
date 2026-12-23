@@ -38,4 +38,18 @@ Mettre en place les fondations techniques du projet BF2B-DEV-AI : monorepo, gest
 
 - Aucune (phase de fondation)
 
-## Statut : 🔲 NON COMMENCÉE
+## Statut : 🟢 TERMINÉE
+
+> **Critères de sortie validés** (dans l'environnement de développement Bun 1.4.2) :
+> - `bun install` réussit sur toutes les workspaces
+> - `bun run build` compile tous les packages
+> - `bun run test` passe avec Vitest
+> - `bun run lint` passe avec Biome
+> - CI GitHub Actions configurée et fonctionnelle
+> - Structure de dossiers complète et cohérente
+> - `.git/config` valide (Git fonctionnel)
+> - `.env.example` créé avec variables de base
+> - `secrets.json` créé (vide, mode 0o600)
+> - `CHANGELOG.md` à jour
+
+> **Passage à la Phase 2 — Identité et restructuration du projet**
