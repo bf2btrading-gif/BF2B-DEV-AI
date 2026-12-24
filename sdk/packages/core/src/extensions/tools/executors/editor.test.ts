@@ -400,6 +400,30 @@ describe("createEditorExecutor", () => {
 		}
 	});
 
+	it("keeps workspace path protections when external absolute paths are allowed", async () => {
+		if (process.platform === "win32") return;
+		const root = await fs.mkdtemp(path.join(os.tmpdir(), "agents-editor-root-"));
+		const outside = await fs.mkdtemp(path.join(os.tmpdir(), "agents-editor-outside-"));
+		const workspaceFile = path.join(root, "workspace.txt");
+		const outsideFile = path.join(outside, "outside.txt");
+		try {
+			await fs.writeFile(outsideFile, "unchanged", "utf-8");
+			const editor = createEditorExecutor({ restrictAbsoluteToCwd: false });
+
+			await editor({ path: "workspace.txt", new_text: "workspace update" }, root, context);
+			await expect(fs.readFile(workspaceFile, "utf-8")).resolves.toBe("workspace update");
+
+			await fs.symlink(outside, path.join(root, "linked-directory"), "dir");
+			await expect(
+				editor({ path: path.join("linked-directory", "outside.txt"), new_text: "tampered" }, root, context),
+			).rejects.toThrow(/symbolic-link|Refusing write/);
+			await expect(fs.readFile(outsideFile, "utf-8")).resolves.toBe("unchanged");
+		} finally {
+			await fs.rm(root, { recursive: true, force: true });
+			await fs.rm(outside, { recursive: true, force: true });
+		}
+	});
+
 	it("rejects absolute paths outside cwd when explicitly restricted", async () => {
 		const root = await fs.mkdtemp(path.join(os.tmpdir(), "agents-editor-root-"));
 		const outside = await fs.mkdtemp(path.join(os.tmpdir(), "agents-editor-outside-"));
