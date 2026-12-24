@@ -339,6 +339,24 @@ describe("createApplyPatchExecutor", () => {
 		await expect(fs.access(path.join(tempDir, "destination.txt"))).rejects.toThrow();
 	});
 
+	it("adds a workspace file whose name begins with two dots", async () => {
+		const filePath = path.join(tempDir, "..notes.txt");
+		const execute = createApplyPatchExecutor();
+		await execute(
+			{
+				input: [
+					"*** Begin Patch",
+					"*** Add File: ..notes.txt",
+					"+valid workspace file",
+					"*** End Patch",
+				].join("\\n"),
+			},
+			tempDir,
+			{} as never,
+		);
+		await expect(fs.readFile(filePath, "utf-8")).resolves.toBe("valid workspace file");
+	});
+
 	it("rejects absolute patch targets outside cwd when explicitly restricted", async () => {
 		const outside = await fs.mkdtemp(path.join(os.tmpdir(), "apply-patch-outside-"));
 		const target = path.join(outside, "blocked.txt");
