@@ -42,7 +42,7 @@ async function assertSafeParents(cwd: string, filePath: string): Promise<void> {
 	const root = path.resolve(cwd);
 	const target = path.resolve(filePath);
 	const relative = path.relative(root, target);
-	if (relative.startsWith("..") || path.isAbsolute(relative)) {
+	if ((relative === ".." || relative.startsWith(`..${path.sep}`)) || path.isAbsolute(relative)) {
 		throw new Error(`Refusing write outside workspace: ${filePath}`);
 	}
 	let current = path.dirname(target);
@@ -137,7 +137,7 @@ async function ensureSafeParentsExist(cwd: string, filePath: string): Promise<vo
 	const root = path.resolve(cwd);
 	const target = path.resolve(filePath);
 	const relative = path.relative(root, target);
-	if (relative.startsWith("..") || path.isAbsolute(relative)) {
+	if ((relative === ".." || relative.startsWith(`..${path.sep}`)) || path.isAbsolute(relative)) {
 		throw new Error(`Refusing write outside workspace: ${filePath}`);
 	}
 
