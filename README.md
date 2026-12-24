@@ -37,12 +37,17 @@ BF2B-DEV-AI est une plateforme complète d'IA pour le développement logiciel, o
 
 ## 🚀 Démarrage rapide
 
+Utiliser Node.js 22 ou ultérieur et Bun 1.4.2.
+
 ```bash
-# Installation
+# Installation des dépendances
 bun install
 
-# Build
-bun run build
+# Compilation du SDK
+bun run build:sdk
+
+# Diagnostic du CLI
+bun run cli doctor
 
 # Tests
 bun run test
@@ -50,6 +55,10 @@ bun run test
 # Lint
 bun run lint
 ```
+
+Les packages du SDK sont chargés depuis leur répertoire `dist/`. Après une modification du SDK, relancer `bun run build:sdk` avant les tests ou le démarrage du CLI. Une session d’agent nécessite un fournisseur LLM configuré.
+
+La commande `bun run build` effectue également un nettoyage et une installation avant la compilation.
 
 ## 📁 Structure
 
