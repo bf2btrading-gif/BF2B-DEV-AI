@@ -43,6 +43,11 @@ export interface EditorExecutorOptions {
 	maxDiffLines?: number;
 }
 
+function isPathWithinCwd(cwd: string, filePath: string): boolean {
+	const relative = path.relative(path.resolve(cwd), path.resolve(filePath));
+	return relative !== ".." && !relative.startsWith(`..${path.sep}`) && !path.isAbsolute(relative);
+}
+
 function resolveFilePath(
 	cwd: string,
 	inputPath: string,
@@ -329,6 +334,8 @@ export function createEditorExecutor(
 			restrictAbsoluteToCwd,
 		);
 
+		// The external-path opt-out must not disable protections for workspace files.
+		const secureWrites = isPathWithinCwd(cwd, filePath);
 		const lockKey = await resolveOperationLockKey(filePath);
 		return withFileOperationLock(lockKey, async () => {
 			if (input.insert_line != null) {
@@ -337,7 +344,7 @@ export function createEditorExecutor(
 					input.insert_line, // One-based index
 					input.new_text,
 					encoding,
-					restrictAbsoluteToCwd,
+					secureWrites,
 					cwd,
 				);
 			}
@@ -347,7 +354,7 @@ export function createEditorExecutor(
 					filePath,
 					input.new_text,
 					encoding,
-					restrictAbsoluteToCwd,
+					secureWrites,
 					cwd,
 				);
 			}
@@ -368,7 +375,7 @@ export function createEditorExecutor(
 				input.new_text,
 				encoding,
 				maxDiffLines,
-				restrictAbsoluteToCwd,
+				secureWrites,
 				cwd,
 			);
 		});
