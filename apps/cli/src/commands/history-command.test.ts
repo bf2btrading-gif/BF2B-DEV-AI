@@ -80,6 +80,22 @@ describe("registerHistoryCommand", () => {
 		expect(setExitCode).toHaveBeenCalledWith(0);
 	});
 
+	it.each(["", "abc", "12abc", "-1", "1.5", "1e2", "9007199254740992"])(
+		"rejects an invalid history limit %j",
+		async (limit) => {
+			const { program, io, setExitCode, setStartupTarget } = createHarness(true);
+
+			await program.parseAsync(["history", `--limit=${limit}`], { from: "user" });
+
+			expect(io.writeErr).toHaveBeenCalledWith(
+				"history --limit must be a non-negative integer",
+			);
+			expect(setExitCode).toHaveBeenCalledWith(1);
+			expect(setStartupTarget).not.toHaveBeenCalled();
+			expect(historyMocks.runHistoryList).not.toHaveBeenCalled();
+		},
+	);
+
 	it("rejects --page instead of listing history", async () => {
 		const { program } = createHarness(false);
 
