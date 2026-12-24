@@ -28,6 +28,12 @@ function resolveHistoryOutputMode(
 	return program.opts().json || historyCmd.opts().json ? "json" : "text";
 }
 
+function parseHistoryLimit(value: string): number | undefined {
+	if (!/^\d+$/.test(value)) return undefined;
+	const limit = Number(value);
+	return Number.isSafeInteger(limit) ? limit : undefined;
+}
+
 export function registerHistoryCommand({
 	program,
 	io,
@@ -45,7 +51,12 @@ export function registerHistoryCommand({
 		.option("--config <dir>", "configuration directory")
 		.action(async () => {
 			const opts = historyCmd.opts();
-			const limit = Number.parseInt(opts.limit, 10);
+			const limit = parseHistoryLimit(opts.limit);
+			if (limit === undefined) {
+				io.writeErr("history --limit must be a non-negative integer");
+				setExitCode(1);
+				return;
+			}
 			const outputMode = resolveHistoryOutputMode(program, historyCmd);
 			if (outputMode === "text" && isInteractiveTTY()) {
 				setStartupTarget("history");
