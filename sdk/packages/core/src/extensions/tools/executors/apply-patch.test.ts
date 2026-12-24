@@ -349,7 +349,7 @@ describe("createApplyPatchExecutor", () => {
 					"*** Add File: ..notes.txt",
 					"+valid workspace file",
 					"*** End Patch",
-				].join("\\n"),
+				].join("\n"),
 			},
 			tempDir,
 			{} as never,
