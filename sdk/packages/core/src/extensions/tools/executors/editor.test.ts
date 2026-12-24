@@ -282,6 +282,67 @@ describe("createEditorExecutor", () => {
 		});
 	});
 
+	it("serializes concurrent edits to the same file instead of losing an update", async () => {
+		await withTempFile("original", async (filePath, dir) => {
+			const editor = createEditorExecutor();
+			const results = await Promise.allSettled([
+				editor(
+					{ path: filePath, old_text: "original", new_text: "first" },
+					dir,
+					context,
+				),
+				editor(
+					{ path: filePath, old_text: "original", new_text: "second" },
+					dir,
+					context,
+				),
+			]);
+
+			expect(
+				results.filter((result) => result.status === "fulfilled"),
+			).toHaveLength(1);
+			expect(
+				results.filter((result) => result.status === "rejected"),
+			).toHaveLength(1);
+			await expect(fs.readFile(filePath, "utf-8")).resolves.toMatch(/^(first|second)$/);
+		});
+	});
+
+	it("creates a file when multiple parent directories do not yet exist", async () => {
+		const dir = await fs.mkdtemp(path.join(os.tmpdir(), "agents-editor-"));
+		const filePath = path.join(dir, "nested", "deeper", "example.txt");
+		try {
+			const editor = createEditorExecutor();
+			const result = await editor(
+				{ path: filePath, new_text: "created in nested directories" },
+				dir,
+				context,
+			);
+			expect(result).toBe(`File created successfully at: ${filePath}`);
+			await expect(fs.readFile(filePath, "utf-8")).resolves.toBe(
+				"created in nested directories",
+			);
+		} finally {
+			await fs.rm(dir, { recursive: true, force: true });
+		}
+	});
+
+	it("serializes edits addressed through a symlink alias", async () => {
+		if (process.platform === "win32") return;
+		await withTempFile("original", async (filePath, dir) => {
+			const aliasPath = path.join(dir, "alias.txt");
+			await fs.symlink(filePath, aliasPath);
+			const editor = createEditorExecutor();
+			const results = await Promise.allSettled([
+				editor({ path: filePath, old_text: "original", new_text: "first" }, dir, context),
+				editor({ path: aliasPath, old_text: "original", new_text: "second" }, dir, context),
+			]);
+			expect(results.filter((result) => result.status === "fulfilled")).toHaveLength(1);
+			expect(results.filter((result) => result.status === "rejected")).toHaveLength(1);
+			await expect(fs.readFile(filePath, "utf-8")).resolves.toMatch(/^(first|second)$/);
+		});
+	});
+
 	it("rejects insert_line 0 with the valid one-based boundary range", async () => {
 		const dir = await fs.mkdtemp(path.join(os.tmpdir(), "agents-editor-"));
 		const filePath = path.join(dir, "example.txt");
@@ -310,6 +371,35 @@ describe("createEditorExecutor", () => {
 			await expect(fs.readFile(filePath, "utf-8")).resolves.toBe("one\ntwo");
 		} finally {
 			await fs.rm(dir, { recursive: true, force: true });
+		}
+	});
+	it("rejects absolute paths outside cwd by default", async () => {
+		const root = await fs.mkdtemp(path.join(os.tmpdir(), "agents-editor-root-"));
+		const outside = await fs.mkdtemp(path.join(os.tmpdir(), "agents-editor-outside-"));
+		const target = path.join(outside, "outside.txt");
+		try {
+			await fs.writeFile(target, "unchanged", "utf-8");
+			const editor = createEditorExecutor();
+			await expect(editor({ path: target, new_text: "blocked" }, root, context)).rejects.toThrow("Path must stay within cwd");
+			await expect(fs.readFile(target, "utf-8")).resolves.toBe("unchanged");
+		} finally {
+			await fs.rm(root, { recursive: true, force: true });
+			await fs.rm(outside, { recursive: true, force: true });
+		}
+	});
+
+	it("rejects absolute paths outside cwd when explicitly restricted", async () => {
+		const root = await fs.mkdtemp(path.join(os.tmpdir(), "agents-editor-root-"));
+		const outside = await fs.mkdtemp(path.join(os.tmpdir(), "agents-editor-outside-"));
+		const target = path.join(outside, "outside.txt");
+		try {
+			await fs.writeFile(target, "unchanged", "utf-8");
+			const editor = createEditorExecutor({ restrictAbsoluteToCwd: true });
+			await expect(editor({ path: target, new_text: "blocked" }, root, context)).rejects.toThrow("Path must stay within cwd");
+			await expect(fs.readFile(target, "utf-8")).resolves.toBe("unchanged");
+		} finally {
+			await fs.rm(root, { recursive: true, force: true });
+			await fs.rm(outside, { recursive: true, force: true });
 		}
 	});
 });
