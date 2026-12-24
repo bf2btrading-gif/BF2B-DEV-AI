@@ -74,7 +74,7 @@ function resolveFilePath(
 	}
 
 	const rel = path.relative(path.resolve(cwd), resolved);
-	if (rel.startsWith("..") || path.isAbsolute(rel)) {
+	if (rel === ".." || rel.startsWith(`..${path.sep}`) || path.isAbsolute(rel)) {
 		throw new DiffError(`Path must stay within cwd: ${inputPath}`);
 	}
 	return resolved;
