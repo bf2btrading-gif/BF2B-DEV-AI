@@ -373,6 +373,18 @@ describe("createEditorExecutor", () => {
 			await fs.rm(dir, { recursive: true, force: true });
 		}
 	});
+	it("creates a workspace file whose name begins with two dots", async () => {
+		const dir = await fs.mkdtemp(path.join(os.tmpdir(), "agents-editor-dot-name-"));
+		const filePath = path.join(dir, "..notes.txt");
+		try {
+			const editor = createEditorExecutor();
+			await editor({ path: filePath, new_text: "valid workspace file" }, dir, context);
+			await expect(fs.readFile(filePath, "utf-8")).resolves.toBe("valid workspace file");
+		} finally {
+			await fs.rm(dir, { recursive: true, force: true });
+		}
+	});
+
 	it("rejects absolute paths outside cwd by default", async () => {
 		const root = await fs.mkdtemp(path.join(os.tmpdir(), "agents-editor-root-"));
 		const outside = await fs.mkdtemp(path.join(os.tmpdir(), "agents-editor-outside-"));
